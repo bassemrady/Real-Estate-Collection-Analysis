@@ -1,0 +1,125 @@
+table 'Measures (2)'
+	lineageTag: 8140f246-a64f-475e-abe2-013232917995
+
+	measure 'outsiding inv amount' =
+			CALCULATE(SUM(Append1[قيمه الدفعة]),
+			Append1[حالة الدفعة]<>"تم السداد"
+			)
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: 8ae6316b-8a92-4228-9bad-92dca06fa710
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	measure 'Collected inv amount' =
+			CALCULATE(SUM(Append1[قيمه الدفعة]),
+			Append1[حالة الدفعة]="تم السداد"
+			)
+		formatString: 0.00
+		lineageTag: 78657f14-0daa-48cc-86c9-f2f6e0d8abef
+
+	measure 'number of colleced inv' =
+			CALCULATE(
+			    COUNT('Append1'[حالة الدفعة]),
+			 Append1[حالة الدفعة]="تم السداد")
+		formatString: 0.0
+		lineageTag: 9644a9af-c9f5-4046-92a3-588138f0cd0e
+
+	measure 'number of outsiding inv' =
+			CALCULATE(
+			    COUNT('Append1'[حالة الدفعة]),
+			 Append1[حالة الدفعة]<>"تم السداد")
+		formatString: 0.0
+		lineageTag: a6ebac5b-84bf-4cc8-8f5e-c6f708f66830
+
+	measure 'number of units in crestal plaza' = 635
+		formatString: 0
+		lineageTag: e12a3d17-7333-4193-84fb-76958dbd5437
+
+	measure 'sold units' = DISTINCTCOUNT('Append1'[اسم العميل])
+		formatString: 0
+		lineageTag: 684bbe56-87d5-4504-bfae-fa69e5e93d6e
+
+	measure 'collect by bank amount' =
+			CALCULATE(
+			    [Collected inv amount],
+			    Append1[البنك]<>"كاش")
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: cee2eab1-0ca1-4712-9396-6b2d46f5b6c7
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	measure 'collect by cash amount' =
+			CALCULATE(
+			    [Collected inv amount],
+			    Append1[البنك]="كاش")
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: b57b5519-8e32-42c5-9ebd-d402b0538674
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	measure 'issued amount' =
+			CALCULATE(SUM(Append1[قيمه الدفعة]),
+			Append1[حالة الدفعة]="لم يتم الدفع")
+		formatString: 0.00
+		lineageTag: 9a76118f-2c53-49ca-b90f-93a22e63e229
+
+	measure 'collected %' =
+			
+			DIVIDE(
+			    [Collected inv amount],
+			    [Collected inv amount] + [outsiding inv amount],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 43cfbd1e-a470-4d89-8599-018a8c93fbd3
+
+	measure 'number of units in one kattameya' = 3572
+		formatString: 0
+		lineageTag: 1b8170f4-db52-4692-bee8-0c96baeaf5a5
+
+	measure 'Total Cost' = [issued amount]+[Collected inv amount]
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: b9b224fb-951c-4f34-a013-f90bc1316d07
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	measure 'Units Overview HTML' = ```
+			
+			VAR TotalUnits = [number of units in one kattameya]
+			VAR SoldUnits = [sold units]
+			VAR AvailableUnits = IF ( NOT ISBLANK ( TotalUnits ) && NOT ISBLANK ( SoldUnits ), TotalUnits - SoldUnits )
+			VAR SaleRate = DIVIDE ( SoldUnits, TotalUnits )
+			VAR BarWidth = FORMAT ( MIN ( 1, MAX ( 0, COALESCE ( SaleRate, 0 ) ) ) * 100, "0.00", "en-US" )
+			VAR TotalText = IF ( ISBLANK ( TotalUnits ), "—", FORMAT ( TotalUnits, "#,##0" ) )
+			VAR SoldText = IF ( ISBLANK ( SoldUnits ), "—", FORMAT ( SoldUnits, "#,##0" ) )
+			VAR AvailableText = IF ( ISBLANK ( AvailableUnits ), "—", FORMAT ( AvailableUnits, "#,##0" ) )
+			VAR RateText = IF ( ISBLANK ( SaleRate ), "—", FORMAT ( SaleRate, "0.0%" ) )
+			VAR Tile = "flex:1 1 160px;padding:20px;border:1px solid #b88c4944;border-radius:14px;background:#10283e;"
+			RETURN
+			"<div style='box-sizing:border-box;padding:12px;font-family:Segoe UI,Arial;color:white;'>
+			<div style='padding:26px;background:#091e30;border:1px solid #b88c4966;border-radius:18px;'>
+			<div style='color:#d6ad6d;letter-spacing:1.5px;font-size:16px;margin-bottom:22px;'>KATTAMEYA · UNIT SALES</div>
+			<div style='display:flex;flex-wrap:wrap;gap:14px;'>
+			<div style='" & Tile & "'><div style='color:#bac8d5;font-size:12px;margin-bottom:10px;'>TOTAL UNITS</div><div style='font-size:32px;font-weight:600;'>" & TotalText & "</div></div>
+			<div style='" & Tile & "'><div style='color:#d6ad6d;font-size:12px;margin-bottom:10px;'>SOLD UNITS</div><div style='font-size:32px;font-weight:600;'>" & SoldText & "</div></div>
+			<div style='" & Tile & "'><div style='color:#bac8d5;font-size:12px;margin-bottom:10px;'>REMAINING UNITS</div><div style='font-size:32px;font-weight:600;'>" & AvailableText & "</div></div>
+			</div>
+			<div style='display:flex;justify-content:space-between;gap:16px;margin-top:26px;margin-bottom:12px;'><span style='color:#bac8d5;'>Sales progress</span><span style='color:#edc581;font-weight:600;'>" & RateText & "</span></div>
+			<div style='height:18px;background:#263e52;border-radius:9px;overflow:hidden;'><div style='height:100%;width:" & BarWidth & "%;background:linear-gradient(90deg,#a97936,#edc581);border-radius:9px;'></div></div>
+			</div></div>"
+			
+			```
+		lineageTag: ea8cb5ec-7468-49ef-bdda-fbdf0aa09ea2
+
+	partition 'Measures (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

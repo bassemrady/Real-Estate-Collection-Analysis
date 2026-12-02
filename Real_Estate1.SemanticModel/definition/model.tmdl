@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ar-EG
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Crystal Plaza Maadi Compound","Degla Landmark","Degla Palms 6 October Compound","Lake Front 6","Rihana","Skyline Katamya Compound","Zahra North Coast","One Kattameya Compound","Append1","Measures (2)","Meas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Crystal Plaza Maadi Compound'
+ref table DateTableTemplate_52d0e7b6-6e3e-4cc5-9247-ee1e4ec7946d
+ref table LocalDateTable_1a68b3e0-de4e-4be2-8d9f-16db6e577b4a
+ref table 'Degla Landmark'
+ref table LocalDateTable_998892cf-56d8-4405-8912-f7261168ea11
+ref table 'Degla Palms 6 October Compound'
+ref table LocalDateTable_6fd1fa06-fec7-4320-9787-f5ee8e81607a
+ref table 'Lake Front 6'
+ref table LocalDateTable_45b6be5f-a4f2-4082-b419-0e4efe4b29e6
+ref table Rihana
+ref table LocalDateTable_40f92fd7-0928-4c89-b2dc-af2e7a54fa0c
+ref table 'Skyline Katamya Compound'
+ref table LocalDateTable_ad2b2c1b-2b44-434c-9312-8c27ea27b8f6
+ref table 'Zahra North Coast'
+ref table LocalDateTable_9a4444b9-4b80-42a0-b7fe-090eeebad23b
+ref table 'One Kattameya Compound'
+ref table LocalDateTable_5dd85913-ebec-42b4-b401-85d10d0e191b
+ref table Append1
+ref table LocalDateTable_bb91bce3-2002-42f7-ae56-fcc066a0628a
+ref table 'Measures (2)'
+ref table Meas
+
+ref cultureInfo en-US
+

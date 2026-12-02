@@ -1,0 +1,205 @@
+table Rihana
+	lineageTag: d15de863-4ddc-49aa-9423-da290cf19b08
+
+	column 'اسم العميل'
+		dataType: string
+		lineageTag: ca8d149b-253d-4806-a229-4fa0db219e39
+		summarizeBy: none
+		sourceColumn: اسم العميل
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'رقم الهوية'
+		dataType: int64
+		formatString: 0
+		lineageTag: f09efc33-90ad-4836-8caf-23406f4d41bf
+		summarizeBy: sum
+		sourceColumn: رقم الهوية
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'رقم الوحدة'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2130a964-2b8e-4f64-a339-c6cf36f0bdb2
+		summarizeBy: sum
+		sourceColumn: رقم الوحدة
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'كود الوحدة'
+		dataType: string
+		lineageTag: 1d6f0bac-c3b4-4bac-8b16-584d15c4b58c
+		summarizeBy: none
+		sourceColumn: كود الوحدة
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'سعر الوحدة'
+		dataType: decimal
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: 39b5829f-611c-490a-9b83-21800c355f7c
+		summarizeBy: sum
+		sourceColumn: سعر الوحدة
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	column 'نسبة الانجاز من الاستشاري الهندسي'
+		dataType: double
+		lineageTag: a3d06002-f801-4272-92e0-0d60724587c5
+		summarizeBy: sum
+		sourceColumn: نسبة الانجاز من الاستشاري الهندسي
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'جدول الدفعات'
+		dataType: string
+		lineageTag: bb0952fc-396e-4266-9965-b09a4406be53
+		summarizeBy: none
+		sourceColumn: جدول الدفعات
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'مجموع الدفعات المستحقة '
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fdbe7a1-64ca-42b2-a189-8ef8d6e27309
+		summarizeBy: sum
+		sourceColumn: "مجموع الدفعات المستحقة "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'مجموع الدفعات المدفوعة '
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f8545fd-9d66-40c1-864b-fd5ad9c10b46
+		summarizeBy: sum
+		sourceColumn: "مجموع الدفعات المدفوعة "
+
+		annotation SummarizationSetBy = Automatic
+
+	column البنك
+		dataType: string
+		lineageTag: ad4bdad5-3d46-4438-8acc-a930eda3a088
+		summarizeBy: none
+		sourceColumn: البنك
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'رقم عقد البيع '
+		dataType: string
+		lineageTag: 23d2fcee-6073-45f1-8062-36ea6f57c312
+		summarizeBy: none
+		sourceColumn: "رقم عقد البيع "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'تاريخ عقد البيع'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2b6b7ca-064b-4f72-b780-e8259106cec8
+		summarizeBy: none
+		sourceColumn: تاريخ عقد البيع
+
+		variation Variation
+			isDefault
+			relationship: 8038d5e9-5ba1-478d-807b-602136017fef
+			defaultHierarchy: LocalDateTable_40f92fd7-0928-4c89-b2dc-af2e7a54fa0c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column الدفعات
+		dataType: string
+		lineageTag: bf99f0bf-cf62-4423-8983-b5c646883260
+		summarizeBy: none
+		sourceColumn: الدفعات
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'قيمه الدفعة'
+		dataType: decimal
+		formatString: #,0.###############\ "ج.م.‏";-#,0.###############\ "ج.م.‏";#,0.###############\ "ج.م.‏"
+		lineageTag: d6f65d05-374e-4037-aff3-ee5653cab31c
+		summarizeBy: sum
+		sourceColumn: قيمه الدفعة
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"ar-EG"}
+
+	column 'حالة الدفعة'
+		dataType: string
+		lineageTag: 895d0af9-594c-458c-bbde-5b7585584a15
+		summarizeBy: none
+		sourceColumn: حالة الدفعة
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'اسم المشروع'
+		dataType: string
+		lineageTag: f76f905e-7ce5-4052-9596-7f00a9260ece
+		summarizeBy: none
+		sourceColumn: اسم المشروع
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rihana = m
+		mode: import
+		source =
+				let
+				    #"Promoted Headers" = #table({"اسم العميل", "رقم الهوية", "رقم الوحدة", "كود الوحدة", "سعر الوحدة", "نسبة الانجاز من الاستشاري الهندسي", "جدول الدفعات", "الدفعة 1 ", "الدفعة 2 ", "الدفعة3 ", "الدفعة 4 ", "الدفعة 5 ", "الدفعة 6 ", "الدفعة 7 ", "مجموع الدفعات المستحقة ", "مجموع الدفعات المدفوعة ", "البنك", "تاريخ عقد البيع ", "POC", "رقم عقد البيع ", "Date"}, {
+				        {"Demo customer 6001", 6001, 6001, "DEMO-6001", 868000, 1, "Demo plan", "124000تم السداد", "124000تم السداد", "124000تم السداد", "124000تم السداد", "124000", "124000", "124000", 372000, 496000, "Demo Bank A", #date(2023, 1, 1), 1, "DEMO-CONTRACT-6001", Number.From(#date(2023, 1, 1))},
+				        {"Demo customer 6002", 6002, 6002, "DEMO-6002", 882000, 1, "Demo plan", "126000تم السداد", "126000تم السداد", "126000تم السداد", "126000تم السداد", "126000تم السداد", "126000", "126000", 252000, 630000, "Demo Bank B", #date(2023, 2, 2), 1, "DEMO-CONTRACT-6002", Number.From(#date(2023, 2, 2))},
+				        {"Demo customer 6003", 6003, 6003, "DEMO-6003", 896000, 1, "Demo plan", "128000تم السداد", "128000تم السداد", "128000تم السداد", "128000تم السداد", "128000تم السداد", "128000تم السداد", "128000", 128000, 768000, "Demo Bank C", #date(2023, 3, 3), 1, "DEMO-CONTRACT-6003", Number.From(#date(2023, 3, 3))},
+				        {"Demo customer 6004", 6004, 6004, "DEMO-6004", 910000, 1, "Demo plan", "130000تم السداد", "130000تم السداد", "130000", "130000", "130000", "130000", "130000", 650000, 260000, "كاش", #date(2023, 4, 4), 1, "DEMO-CONTRACT-6004", Number.From(#date(2023, 4, 4))},
+				        {"Demo customer 6005", 6005, 6005, "DEMO-6005", 924000, 1, "Demo plan", "132000تم السداد", "132000تم السداد", "132000تم السداد", "132000", "132000", "132000", "132000", 528000, 396000, "Demo Bank A", #date(2023, 5, 5), 1, "DEMO-CONTRACT-6005", Number.From(#date(2023, 5, 5))},
+				        {"Demo customer 6006", 6006, 6006, "DEMO-6006", 938000, 1, "Demo plan", "134000تم السداد", "134000تم السداد", "134000تم السداد", "134000تم السداد", "134000", "134000", "134000", 402000, 536000, "Demo Bank B", #date(2023, 6, 6), 1, "DEMO-CONTRACT-6006", Number.From(#date(2023, 6, 6))},
+				        {"Demo customer 6007", 6007, 6007, "DEMO-6007", 952000, 1, "Demo plan", "136000تم السداد", "136000تم السداد", "136000تم السداد", "136000تم السداد", "136000تم السداد", "136000", "136000", 272000, 680000, "Demo Bank C", #date(2023, 7, 7), 1, "DEMO-CONTRACT-6007", Number.From(#date(2023, 7, 7))},
+				        {"Demo customer 6008", 6008, 6008, "DEMO-6008", 966000, 1, "Demo plan", "138000تم السداد", "138000تم السداد", "138000تم السداد", "138000تم السداد", "138000تم السداد", "138000تم السداد", "138000", 138000, 828000, "كاش", #date(2023, 8, 8), 1, "DEMO-CONTRACT-6008", Number.From(#date(2023, 8, 8))},
+				        {"Demo customer 6009", 6009, 6009, "DEMO-6009", 980000, 1, "Demo plan", "140000تم السداد", "140000تم السداد", "140000", "140000", "140000", "140000", "140000", 700000, 280000, "Demo Bank A", #date(2024, 9, 9), 1, "DEMO-CONTRACT-6009", Number.From(#date(2024, 9, 9))},
+				        {"Demo customer 6010", 6010, 6010, "DEMO-6010", 994000, 1, "Demo plan", "142000تم السداد", "142000تم السداد", "142000تم السداد", "142000", "142000", "142000", "142000", 568000, 426000, "Demo Bank B", #date(2024, 10, 10), 1, "DEMO-CONTRACT-6010", Number.From(#date(2024, 10, 10))},
+				        {"Demo customer 6011", 6011, 6011, "DEMO-6011", 1008000, 1, "Demo plan", "144000تم السداد", "144000تم السداد", "144000تم السداد", "144000تم السداد", "144000", "144000", "144000", 432000, 576000, "Demo Bank C", #date(2024, 11, 11), 1, "DEMO-CONTRACT-6011", Number.From(#date(2024, 11, 11))},
+				        {"Demo customer 6012", 6012, 6012, "DEMO-6012", 1022000, 1, "Demo plan", "146000تم السداد", "146000تم السداد", "146000تم السداد", "146000تم السداد", "146000تم السداد", "146000", "146000", 292000, 730000, "كاش", #date(2024, 12, 12), 1, "DEMO-CONTRACT-6012", Number.From(#date(2024, 12, 12))},
+				        {"Demo customer 6013", 6013, 6013, "DEMO-6013", 1036000, 1, "Demo plan", "148000تم السداد", "148000تم السداد", "148000تم السداد", "148000تم السداد", "148000تم السداد", "148000تم السداد", "148000", 148000, 888000, "Demo Bank A", #date(2024, 1, 13), 1, "DEMO-CONTRACT-6013", Number.From(#date(2024, 1, 13))},
+				        {"Demo customer 6014", 6014, 6014, "DEMO-6014", 1050000, 1, "Demo plan", "150000تم السداد", "150000تم السداد", "150000", "150000", "150000", "150000", "150000", 750000, 300000, "Demo Bank B", #date(2024, 2, 14), 1, "DEMO-CONTRACT-6014", Number.From(#date(2024, 2, 14))},
+				        {"Demo customer 6015", 6015, 6015, "DEMO-6015", 1064000, 1, "Demo plan", "152000تم السداد", "152000تم السداد", "152000تم السداد", "152000", "152000", "152000", "152000", 608000, 456000, "Demo Bank C", #date(2024, 3, 15), 1, "DEMO-CONTRACT-6015", Number.From(#date(2024, 3, 15))},
+				        {"Demo customer 6016", 6016, 6016, "DEMO-6016", 1078000, 1, "Demo plan", "154000تم السداد", "154000تم السداد", "154000تم السداد", "154000تم السداد", "154000", "154000", "154000", 462000, 616000, "كاش", #date(2024, 4, 16), 1, "DEMO-CONTRACT-6016", Number.From(#date(2024, 4, 16))},
+				        {"Demo customer 6017", 6017, 6017, "DEMO-6017", 1092000, 1, "Demo plan", "156000تم السداد", "156000تم السداد", "156000تم السداد", "156000تم السداد", "156000تم السداد", "156000", "156000", 312000, 780000, "Demo Bank A", #date(2025, 5, 17), 1, "DEMO-CONTRACT-6017", Number.From(#date(2025, 5, 17))},
+				        {"Demo customer 6018", 6018, 6018, "DEMO-6018", 1106000, 1, "Demo plan", "158000تم السداد", "158000تم السداد", "158000تم السداد", "158000تم السداد", "158000تم السداد", "158000تم السداد", "158000", 158000, 948000, "Demo Bank B", #date(2025, 6, 18), 1, "DEMO-CONTRACT-6018", Number.From(#date(2025, 6, 18))},
+				        {"Demo customer 6019", 6019, 6019, "DEMO-6019", 1120000, 1, "Demo plan", "160000تم السداد", "160000تم السداد", "160000", "160000", "160000", "160000", "160000", 800000, 320000, "Demo Bank C", #date(2025, 7, 19), 1, "DEMO-CONTRACT-6019", Number.From(#date(2025, 7, 19))},
+				        {"Demo customer 6020", 6020, 6020, "DEMO-6020", 1134000, 1, "Demo plan", "162000تم السداد", "162000تم السداد", "162000تم السداد", "162000", "162000", "162000", "162000", 648000, 486000, "كاش", #date(2025, 8, 20), 1, "DEMO-CONTRACT-6020", Number.From(#date(2025, 8, 20))},
+				        {"Demo customer 6021", 6021, 6021, "DEMO-6021", 1148000, 1, "Demo plan", "164000تم السداد", "164000تم السداد", "164000تم السداد", "164000تم السداد", "164000", "164000", "164000", 492000, 656000, "Demo Bank A", #date(2025, 9, 21), 1, "DEMO-CONTRACT-6021", Number.From(#date(2025, 9, 21))},
+				        {"Demo customer 6022", 6022, 6022, "DEMO-6022", 1162000, 1, "Demo plan", "166000تم السداد", "166000تم السداد", "166000تم السداد", "166000تم السداد", "166000تم السداد", "166000", "166000", 332000, 830000, "Demo Bank B", #date(2025, 10, 22), 1, "DEMO-CONTRACT-6022", Number.From(#date(2025, 10, 22))},
+				        {"Demo customer 6023", 6023, 6023, "DEMO-6023", 1176000, 1, "Demo plan", "168000تم السداد", "168000تم السداد", "168000تم السداد", "168000تم السداد", "168000تم السداد", "168000تم السداد", "168000", 168000, 1008000, "Demo Bank C", #date(2025, 11, 23), 1, "DEMO-CONTRACT-6023", Number.From(#date(2025, 11, 23))},
+				        {"Demo customer 6024", 6024, 6024, "DEMO-6024", 1190000, 1, "Demo plan", "170000تم السداد", "170000تم السداد", "170000", "170000", "170000", "170000", "170000", 850000, 340000, "كاش", #date(2025, 12, 24), 1, "DEMO-CONTRACT-6024", Number.From(#date(2025, 12, 24))}
+				    }),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"اسم العميل", type text}, {"رقم الهوية", Int64.Type}, {"رقم الوحدة", Int64.Type}, {"كود الوحدة", type text}, {"سعر الوحدة", Int64.Type}, {"نسبة الانجاز من الاستشاري الهندسي", type number}, {"جدول الدفعات", type text}, {"الدفعة 1 ", type text}, {"الدفعة 2 ", type text}, {"الدفعة3 ", type text}, {"الدفعة 4 ", type text}, {"الدفعة 5 ", type text}, {"الدفعة 6 ", type text}, {"الدفعة 7 ", type text}, {"مجموع الدفعات المستحقة ", Int64.Type}, {"مجموع الدفعات المدفوعة ", Int64.Type}, {"البنك", type text}, {"تاريخ عقد البيع ", type date}, {"POC", type number}, {"رقم عقد البيع ", type text}, {"Date", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([اسم العميل] <> null and [اسم العميل] <> "Paid Installments" and [اسم العميل] <> "Remaining Installments" and [اسم العميل] <> "Summary Total")),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"سعر الوحدة", Currency.Type}, {"نسبة الانجاز من الاستشاري الهندسي", Percentage.Type}}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Changed Type1", {"اسم العميل", "رقم الهوية", "رقم الوحدة", "كود الوحدة", "سعر الوحدة", "نسبة الانجاز من الاستشاري الهندسي", "جدول الدفعات", "مجموع الدفعات المستحقة ", "مجموع الدفعات المدفوعة ", "البنك", "تاريخ عقد البيع ", "POC", "رقم عقد البيع ", "Date"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "الدفعات"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"POC"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"تاريخ عقد البيع ", "تاريخ عقد البيع"}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns1",{"تاريخ عقد البيع"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns1",{{"Date", "تاريخ عقد البيع"}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns2",{{"تاريخ عقد البيع", type date}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type2", "Custom", each if Text.Contains([Value], "تم السداد") then "تم السداد" else if Text.Contains([Value], "غير مستحقة") then "غير مستحقة" else "لم يتم الدفع"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Added Conditional Column","تم السداد","",Replacer.ReplaceText,{"Value"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","غير مستحقة","0",Replacer.ReplaceText,{"Value"}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Replaced Value1",{{"Value", Currency.Type}}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Changed Type3",{{"Custom", "حالة الدفعة"}, {"Value", "قيمه الدفعة"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns3", "اسم المشروع", each "Rihana"),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom",{{"اسم المشروع", type text}, {"حالة الدفعة", type text}})
+				in
+				    #"Changed Type4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
