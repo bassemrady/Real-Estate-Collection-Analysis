@@ -235,5 +235,9 @@ Passionate about transforming raw data into meaningful insights through data ana
 - [Portfolio](https://bassemrady.github.io/)
 
 ---
+## Featured Projects
 
+### Real Estate Collection Analysis
+
+[![Real Estate Dashboard](https://raw.githubusercontent.com/bassemrady/Real-Estate-Collection-Analysis/main/Images/Page_01.png)](https://github.com/bassemrady/Real-Estate-Collection-Analysis)
 ⭐ If you find this project useful, feel free to star the repository.
